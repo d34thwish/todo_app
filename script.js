@@ -9,19 +9,31 @@ const listDone = document.getElementById("taskdoneList");
 
 button.addEventListener("click", function() {
     const taskText = input.value;
+
+    
     console.log(taskText);
     if (taskText.trim() == "") {
         return;
     };
 
+    const task = {
+        text: taskText,
+        done: false
+    }
+
+    tasks.push(task);
+
+
     const li = document.createElement("li")
+
+    li.dataset.index = tasks.length - 1;
+
 
     const toggle = document.createElement("button");
     toggle.textContent = "Done";
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
 
-    tasks.push(taskText);
 
     li.textContent = taskText;
     li.appendChild(toggle);
@@ -35,15 +47,25 @@ button.addEventListener("click", function() {
         if(li.parentElement === list) {
             listDone.appendChild(li);
             toggle.textContent = "Undo";
+            const index = Number(li.dataset.index);
+
+            tasks[index].done = true;
+
         } else {
             list.appendChild(li);
             toggle.textContent = "Done";
+            const index = Number(li.dataset.index);
+
+            tasks[index].done = false;
+        
 
         }
     });
 
     deleteBtn.addEventListener("click", function() {
         li.remove();
+        const index = Number(li.dataset.index);
+        tasks.splice(index, 1);
     })
 
 });
