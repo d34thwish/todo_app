@@ -66,6 +66,11 @@ button.addEventListener("click", function() {
         li.remove();
         const index = Number(li.dataset.index);
         tasks.splice(index, 1);
+
+        const allItems = [...list.children, ...listDone.children]
+        allItems.forEach((element, newIndex) => {
+            element.dataset.index = newIndex;
+        });
     })
 
 });
